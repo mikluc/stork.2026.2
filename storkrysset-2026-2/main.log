@@ -1,0 +1,261 @@
+This is LuaTeX, Version 1.0.4 (TeX Live 2017)  (format=luatex 2018.2.16)  21 SEP 2025 12:34
+ restricted system commands enabled.
+**main.tex
+(./main.tex (/usr/local/texlive/2017/texmf-dist/tex/generic/epsf/epsf.tex
+This is `epsf.tex' v2.7.4 <14 February 2011>
+\epsffilein=\read1
+\epsfframemargin=\dimen16
+\epsfframethickness=\dimen17
+\epsfrsize=\dimen18
+\epsftmp=\dimen19
+\epsftsize=\dimen20
+\epsfxsize=\dimen21
+\epsfysize=\dimen22
+\pspoints=\dimen23
+) (/usr/local/texlive/2017/texmf-dist/tex/generic/olsak-misc/qrcode.tex
+\qr@i=\count27
+\qr@j=\count28
+\qr@a=\count29
+\qr@b=\count30
+\qr@c=\count31
+\for:\i=\count32
+\qrdesiredheight=\dimen24
+\qrmodulesize=\dimen25
+\for:\j=\count33
+\maski=\count34
+\maskj=\count35
+\totalones=\count36
+\penaltyi=\count37
+\penaltyii=\count38
+\penaltyiii=\count39
+\penaltyiv=\count40
+\qr@hexchars=\count41
+\qr@divisionsremaining=\count42
+)
+luatex-hyphen: using data file: /usr/local/texlive/2017/texmf-var/tex/generic/co
+nfig/language.dat.lua
+luatex-hyphen: loading patterns and exceptions for: swedish (\language90)
+luatex-hyphen: info: no hyphenation exceptions for this language
+(/home/mikael/texmf/tex/latex/crossword/plainpuzzle.tex
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pstricks/pstricks.tex
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pstricks/pstricks-tex.def
+\@unused=\write0
+
+we are running tex and have to make it etex and latex compatible ...
+) (/usr/local/texlive/2017/texmf-dist/tex/generic/xkeyval/pst-xkey.tex
+2005/11/25 v1.6 PSTricks specialization of xkeyval (HA)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/local/texlive/2017/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks13
+\XKV@tempa@toks=\toks14
+
+(/usr/local/texlive/2017/texmf-dist/tex/generic/xkeyval/keyval.tex))
+\XKV@depth=\count43
+
+2014/12/03 v2.7a key=value parser (HA)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/xkeyval/xkvtxhdr.tex
+2005/02/22 v1.1 xkeyval TeX header (HA))))
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pstricks/pst-fp.tex
+`pst-fp' v0.05, 2010/01/17 (hv)
+\pstFP@xs=\count60
+\pstFP@xia=\count61
+\pstFP@xib=\count62
+\pstFP@xfa=\count63
+\pstFP@xfb=\count64
+\pstFP@rega=\count65
+\pstFP@regb=\count66
+\pstFP@regs=\count67
+\pstFP@times=\count68
+)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.te
+x
+\pgfutil@everybye=\toks15
+\pgfutil@tempdima=\dimen26
+\pgfutil@tempdimb=\dimen27
+
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/utilities/pgfutil-common-li
+sts.tex))
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks16
+\pgfkeys@temptoks=\toks17
+
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/utilities/pgfkeysfiltered.c
+ode.tex
+\pgfkeys@tmptoks=\toks18
+))
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex
+\pgf@x=\dimen28
+\pgf@xa=\dimen29
+\pgf@xb=\dimen30
+\pgf@xc=\dimen31
+\pgf@y=\dimen32
+\pgf@ya=\dimen33
+\pgf@yb=\dimen34
+\pgf@yc=\dimen35
+\c@pgf@counta=\count69
+\c@pgf@countb=\count70
+\c@pgf@countc=\count71
+\c@pgf@countd=\count72
+\pgfutil@tempcnta=\count73
+\pgfutil@tempcntb=\count74
+)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen36
+\pgfmath@count=\count75
+\pgfmath@box=\box16
+\pgfmath@toks=\toks19
+\pgfmath@stack@operand=\toks20
+\pgfmath@stack@operation=\toks21
+)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.
+tex
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)))
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count76
+))
+\pgffor@iter=\dimen37
+\pgffor@skip=\dimen38
+\pgffor@stack=\toks22
+\pgffor@toks=\toks23
+)
+\psLoopIndex=\count77
+
+`PSTricks' v2.82  <2018/01/06> (tvz,hv)
+\pst@dima=\dimen39
+\pst@dimb=\dimen40
+\pst@dimc=\dimen41
+\pst@dimd=\dimen42
+\pst@dimg=\dimen43
+\pst@dimh=\dimen44
+\pst@dimm=\dimen45
+\pst@dimn=\dimen46
+\pst@dimo=\dimen47
+\pst@dimp=\dimen48
+\pst@hbox=\box17
+\pst@ibox=\box18
+\pst@boxg=\box19
+\pst@cnta=\count78
+\pst@cntb=\count79
+\pst@cntc=\count80
+\pst@cntd=\count81
+\pst@cntg=\count82
+\pst@cnth=\count83
+\pst@cntm=\count84
+\pst@cntn=\count85
+\pst@cnto=\count86
+\pst@cntp=\count87
+\@zero=\count88
+\pst@toks=\toks24
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pstricks/pstricks.con)
+\psunit=\dimen49
+\psxunit=\dimen50
+\psyunit=\dimen51
+\pst@C@@rType=\count89
+\pslinewidth=\dimen52
+\psk@startLW=\dimen53
+\psk@endLW=\dimen54
+\pst@customdefs=\toks25
+\pslinearc=\dimen55
+\pst@symbolStep=\dimen56
+\pst@symbolWidth=\dimen57
+\pst@symbolLinewidth=\dimen58
+\everypsbox=\toks26
+\psframesep=\dimen59
+\pslabelsep=\dimen60
+\sh@wgridXunit=\dimen61
+\sh@wgridYunit=\dimen62
+\pst@shift=\dimen63
+)
+\xbaselineskip=\dimen64
+\ruleht=\dimen65
+\llxdim=\dimen66
+\llydim=\dimen67
+\urxdim=\dimen68
+\urydim=\dimen69
+\tmpcount=\count90
+\tmpdimen=\dimen70
+\parboxwd=\dimen71
+\parboxht=\dimen72
+\gridboxsep=\dimen73
+\boxsep=\dimen74
+\boxvsep=\dimen75
+\tempcounterrot=\count91
+\boxxht=\dimen76
+\boxxxht=\dimen77
+
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pst-node/pst-node.tex
+ v1.41, 2017/12/30
+\psrow=\count92
+\pscol=\count93
+\psmatrixcnt=\count94
+\psrowsep=\skip18
+\pscolsep=\skip19
+\pst@args=\count95
+\num@pts=\count96
+\pst@argcnt=\count97
+)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pst-text/pst-text.tex
+ v1.00, 2006/11/05(tvz,hv))) (./plainpuzzle-add.tex)
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pst-coil/pst-coil.tex
+ v1.00, 2006/11/05
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pst-node/pst-node.tex))
+(./fontmac.tex (./fre.utkast
+\var@size=\dimen78
+
+(/usr/local/texlive/2017/texmf-dist/tex/generic/pstricks/pstricks.tex)
+\baseboxwidth=\dimen79
+\baseboxheight=\dimen80
+\baseboxdepth=\dimen81
+\accentboxwidth=\dimen82
+\twobigskipamount=\skip20
+)
+\fontht=\dimen83
+\fontdp=\dimen84
+\fonthtdp=\dimen85
+
+(/home/mikael/texmf/tex/plain/plipsum/plipsum.tex
+
+PLIPSUM.TEX : Version 2.3 -- revision 2012/09/14 --- 
+\everystartpar=\toks27
+\everyendpar=\toks28
+\c@parnumber=\count98
+
+
+PLIPSUM.TEX : created 150 paragraphs --- ))
+Underfull \hbox (badness 10000) detected at line 620
+[]
+
+\hbox(28.55667+0.0)x28.55667, direction TLT
+.\vbox(28.55667+0.0)x0.0, glue set 14.27834fil, direction TLT
+..\glue 0.0 plus 1.0fil
+..\glue 0.0 plus 1.0fil
+
+
+Underfull \hbox (badness 10000) detected at line 624
+[]
+
+\hbox(14.27834+0.0)x28.55667, direction TLT
+.\vbox(14.27834+0.0)x0.0, glue set 7.13918fil, direction TLT
+..\glue 0.0 plus 1.0fil
+..\glue 0.0 plus 1.0fil
+
+[1])
+Output written on main.dvi (1 page, 311836 bytes).

@@ -1,0 +1,26 @@
+sof
+
+MODUS OPERANDI
+
+MIKAEL LUCAZIN
+
+init: 2022-11-30
+Last Modified: 2023/02/10 @ 12:12:04
+
+
+* åäö väck
+  :%g/^\d/d
+* cut out väck
+  :%g/cutout/d
+* preamble och crossword preamble till main.tex
+* set geometry draft plus showgrid
+
+* todos from top
+
+* clueflexes copy
+* so sep.vim
+* showgrid
+* arrows och frames copy
+* fix arrows
+
+eof

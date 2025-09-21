@@ -1,0 +1,102 @@
+% vim: set ai ft=plaintex foldmethod=marker:
+% File: inputfilenamehere
+% Created: inputdatetimehere
+% Last Modified: 2021/12/14 @ 09:33:25
+% Author: Mikael Lucazin 
+% {{{1 preamble
+% {{{2 geometry
+%
+% DRAFT-MODE
+\hsize = 633 bp
+\vsize = 515 bp
+\hoffset = -1in \advance\hoffset by 39 bp
+\voffset = -1in \advance\voffset by 51 bp
+% END DRAFT-MODE
+%
+% FINAL-MODE todo
+%\hsize = 533 bp % Lätta krysset width 188 mm tutto incluso (ca 533 bp x 415 bp)
+%\vsize = 415 bp
+%\hoffset = -1in \advance\hoffset by -19 bp % tight
+%\voffset = -1in \advance\voffset by 1 bp % tight
+% END FINAL-MODE
+%
+\topskip = 0 pt
+\parindent = 0pt
+%\hfuzz = 10mm % todo final mode
+\special{papersize=\the\hsize,\the\vsize} % dvips geometry
+% {{{2 images
+\input epsf % eps images
+% {{{2 language
+\uselanguage{swedish} % hyphenation, luatex
+% {{{2 pagenumbering
+\nopagenumbers
+% {{{2 puzzle
+\input plainpuzzle
+%\input plainpuzzle-add % todo arrows shift
+% {{{1 crossword preamble
+%\ruleht = .4pt % default linethickness
+%\xword(placeholder.xword.x,placeholder.xword.y){29.5bp} % \xword(18,14){29.5bp} % Lätta krysset, 18 x 14 rutor. 29.5 bp per ruta. Se nya leveranskrav hj ref. mail från 2021-11-17
+\xword(18,14){29.5bp} % \xword(18,14){29.5bp} % Lätta krysset, 18 x 14 rutor. 29.5 bp per ruta. Se nya leveranskrav hj ref. mail från 2021-11-17
+\newcmykcolor{black}{0 0 0 1}\black % Se nya leveranskrav hj ref. mail från 2021-11-17
+% {{{2 pstricks coil, for double page layout
+\input pst-coil % for double-page crosswords
+\showgrid % show grid or not
+%\solutionfalse % show solution or not
+%\graymodefalse % todo uncomment for color
+\boxsep = .8pt % boxsep todo
+% {{{2 fonts and related
+\input fontmac
+\font\solutionfont frero8r at 24pt
+\def\large{\it\let\checksize\relax\creby.55 } % for larger textframes
+\font\typewriter rm-lmtt10 at 10pt
+\font\whitelistfont rm-lmtt10 at 14pt
+\font\whitefont frero8r at 11pt
+%\font\whitefont rm-lmri10 at 12pt %
+%\font\whitefont frcr10 at 12pt %
+%\font\whitefont yv2ri8t at 14pt % venturis2
+%\font\whitefont yv2mi8t at 12pt % venturis2
+%\font\whitefont yvori8t at 12pt % venturis
+\def\myskip{\fontspacing}
+\def\myskip{\baselineskip13.1pt}
+\let\solutionsize = \solutionfont
+\font\apostrof rm-lmri10 at 24pt
+\let\wordsephdot = \wordsephbullet
+\let\wordsepvdot = \wordsepvbullet
+\def\wordbreak{\spaceskip\psunit\relax \advance\spaceskip by -2\boxsep} % force one word per line
+% {{{2 rules and arrows
+\def\psarrow#1{\lowercase{\psline[dimen=middle,linewidth=3\ruleht]#1}} % arrow macro
+  % example of psarrow
+  % \cluetall(0,9){\psarrow{(.5,2)(.5,.5)(1,.5)}}{}
+\def\psrule#1{\lowercase{\psline[dimen=middle,linewidth=\ruleht,arrows=-]#1}} % arrow macro
+\def\arrowwe(#1,#2){\rput(#1,#2){\psframe[dimen=middle,linewidth=\ruleht](0,0)(1,1)\psline[linewidth=3\ruleht](0,.5)(1,.5)}}
+\def\arrowns(#1,#2){\rput(#1,#2){\psframe[dimen=middle,linewidth=\ruleht](0,0)(1,1)\psline[linewidth=3\ruleht](.5,1)(.5,0)}}
+\def\sdownthru{\rput(0,-1){\psline[linestyle=dashed,dash=1pt 1pt,dimen=middle,linewidth=\ruleht,arrows=-](.5,1)(.5,0)\sdown}}
+\newif\ifwhitelist
+\whitelisttrue % show whitelist
+\def\whitelist#1{\ifwhitelist\clueflex(0,6)(11,8){}{\whitelistfont\baselineskip15.4pt
+#1}\else\fi}
+\newif\iffox
+\foxtrue % show fox
+\def\fox#1{\iffox#1\break\else\fi}
+\def\white#1{#1\break}
+\def\xid#1{#1}
+% {{{1 separate pages - for double page crosswords - pst-coil required
+%\rput(19,0){\pszigzag[linewidth=\ruleht,coilarm=0mm,coilwidth=.2\psunit,coilheight=2,arrows=-](0,0)(0,22)} % todo remove for final output
+% {{{1 grid starts here. NB! \forceuppercase - todo prepare new font, so this won't be needed
+\forceuppercase
+% todo password (hemmets journal)
+% ca 5 - 8 letters (preferably not more)
+% password: xxxxxooo
+%\rosa(todo,todo){} % todo x
+%
+%\asignature(17,0) % tag lucazin lower right frame
+%\sigillSE(17,0){.75} % todo sigill lower right frame (plainpuzzle-add.tex)
+%\sigillEE(0,y){.75}
+%\sigillNE(17,21){.75}
+%\sigillNN(x,21){.75}
+%\sigillCC(x,y){.75} % todo sigill centered
+%\sigillSS(x,0){.75}
+%\sigillNW(x,21){.75}
+%\sigillWW(0,y){.75}
+%\sigillSW(0,0){.75}
+%

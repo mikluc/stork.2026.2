@@ -1,0 +1,8 @@
+#!/bin/sh
+
+clear
+grep "clue" "$1" > "$2"
+grep "white{" "$1" >> "$2"
+vim -es "$2" < toadd.vim
+#vim "$2"
+exit 0

@@ -1,0 +1,20 @@
+Skapad: Wed 04 May 2022 09:05:30 AM CEST
+Last Modified: 2022/05/04 @ 09:21:01
+M. Lucazin
+
+
+PDF MANIPULATION FOR PRINTING PROOF
+===================================
+
+
+* LEFT PAGE
+
+<</Type/Page/MediaBox [0 0 555 627.5]
+
+
+* RIGHT PAGE
+
+<</Type/Page/MediaBox [555 0 1161.15 627.5]
+
+
+EOF

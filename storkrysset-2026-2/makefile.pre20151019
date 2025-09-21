@@ -1,0 +1,84 @@
+#suffix=$(shell date +%y%m%d%H%M)
+suffix=$(shell date +%y%m%d%H)
+file=projectname-$(suffix).pdf
+filefacit=projectname-facit-$(suffix).pdf
+filei=projectname-vanster-$(suffix).pdf
+fileii=projectname-hoger-$(suffix).pdf
+fileifacit=projectname-vanster-facit-$(suffix).pdf
+fileiifacit=projectname-hoger-facit-$(suffix).pdf
+
+dvi:
+	luatex --output-format=dvi main.tex
+
+ps: dvi
+	dvips -t unknown -Ppdf main.dvi
+
+pdf: ps
+	ps2pdf -dPDFSETTINGS=/prepress main.ps
+
+pdfscreen: ps
+	ps2pdf -dPDFSETTINGS=/screen main.ps
+
+viewpdf: pdf
+	xpdf -z 140 main.pdf
+
+tightscreen: pdfscreen
+	pdftops -eps main.pdf tmp.eps
+	epstool --copy --bbox tmp.eps main.eps
+	epstopdf main.eps
+
+tight: pdf
+	pdftops -eps main.pdf tmp.eps
+	epstool --copy --bbox tmp.eps main.eps
+	epstopdf main.eps
+
+viewtight: tight
+	xpdf -z 140 main.pdf
+
+gray: tight
+	pdftops -level1 main.pdf main.ps
+	ps2pdf -dPDFSETTINGS=/prepress main.ps
+
+viewgray: gray
+	xpdf -z 140 main.pdf
+
+draft: tight
+	cp main.pdf $(file)
+	xpdf -z 140 $(file)
+
+draftfacit: tight
+	cp main.pdf $(filefacit)
+	xpdf -z 140 $(filefacit)
+
+split:
+	split.sh
+
+viewsplit:
+	split.sh
+	xpdf -z 140  main-left.pdf
+	xpdf -z 140  main-right.pdf
+
+
+splitdraft: split
+	cp main-left.pdf $(filei)
+	xpdf -z 140 $(filei)
+	cp main-right.pdf $(fileii)
+	xpdf -z 140 $(fileii)
+
+splitdraftfacit: split
+	cp main-left.pdf $(fileifacit)
+	xpdf -z 140 $(fileifacit)
+	cp main-right.pdf $(fileiifacit)
+	xpdf -z 140 $(fileiifacit)
+
+clean:
+	rm -f main.aux
+	rm -f main.dvi
+	rm -f main.log
+	rm -f main.pdf
+	rm -f main.ps
+	rm -f main.eps
+	rm -f main-left.pdf
+	rm -f main-right.pdf
+	rm -f tmp.eps
+

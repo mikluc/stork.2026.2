@@ -1,0 +1,330 @@
+%% Initiated: Wed 06 Jun, 2012  20:37:54
+%% Last Modified: 2013/11/01 @ 11:03:32
+%% Author: Mikael Lucazin
+
+%% vi: set ai ft=tex:sw=2:
+
+%% plain TeX macro package
+
+%% font:
+%% latin modern
+%% automatic 'good' fontspacing (interwordspace and lineskip)
+%% relative sizes
+
+\catcode`@ = 11
+
+%% fontspacing
+\def\fontspacing{% see font-change.pdf
+  %\baselineskip = 2.8ex plus 0ex minus 0ex
+  %\baselineskip = 1.2\var@size\relax
+  \baselineskip = 1.0885\var@size\relax % TODO
+  \lineskip = .1\var@size\relax
+  \lineskiplimit = 0pt
+  \spaceskip = 0.333333em plus 0.122222em minus 0.0999999em
+  \xspaceskip = 0.5em % todo
+}
+\def\checksize{% if var@size is too big
+  \setbox1\hbox{m}
+  \ifdim\wd1 > 7.1585pt \errmessage{em size too wide, please dim font} \else \fi
+  \ifdim\wd1 < 3.76607pt \errmessage{em size too narrow, please cre font} \else \fi
+  }
+%% end fontspacing
+
+%% character extensions
+%\catcode`\Ð \defæ{\edh}
+%\catcode`\ð \defæ{\edh}
+%\catcode`\Á = 13 \defÁ{\'A}
+%\catcode`\á = 13 \defá{\'a}
+\catcode`\Ğ = 13 \defĞ{\u{G}}
+\catcode`\ğ = 13 \defğ{\u{g}}
+%\catcode`\Å = 13 \defÅ{\AA}
+%\catcode`\å = 13 \defå{\aa}
+\catcode`\Æ = 13 \defÆ{\AE}
+\catcode`\æ = 13 \defæ{\ae}
+\catcode`\Ø = 13 \defØ{\O}
+\catcode`\ø = 13 \defø{\o}
+%% end character extensions
+
+%% current default
+% \currentfont set later
+\def\currentstyle{rm} % main style
+\def\currentweight{rg} % main weight
+\def\currentcase{lc} % main case
+
+% makecurrentfont
+\def\makecurrentfont{%
+  \csname\currentfont @\currentstyle @\currentweight @\currentcase\endcsname%
+}
+%% endmakecurrentfont
+
+%% fams
+\def\typelatinmodern{% latin modern
+  \def\currentfont{latinmodern}%
+  \csname\currentfont @\currentstyle @\currentweight @\currentcase\endcsname%
+  \def\S{\char'237}% redefine plain
+}
+\def\typetipa{% tipa
+  \def\currentfont{tipa}%
+  \csname\currentfont @\currentstyle @\currentweight @\currentcase\endcsname%
+  \def\o{\char'370}%
+}
+\def\typewasy{% wasy
+  \def\currentfont{wasy}%
+  \csname\currentfont @\currentstyle @\currentweight @\currentcase\endcsname%
+}
+\def\typeMnSymbolD{% MnSymbolD
+  \def\currentfont{MnSymbolD}%
+  \csname\currentfont @\currentstyle @\currentweight @\currentcase\endcsname%
+}
+%% end fams
+
+%% fonts ..
+\newdimen\var@size
+\def\setsize{\afterassignment\finishsetsize\var@size}
+\def\finishsetsize{%
+% latin modern
+\expandafter\font\csname latinmodern@rm@rg@lc\endcsname = frer8r at \the\var@size
+\expandafter\font\csname latinmodern@it@rg@lc\endcsname = frero8r at \the\var@size
+%\expandafter\font\csname latinmodern@rm@bf@lc\endcsname = rm-lmb10 at \the\var@size
+%\expandafter\font\csname latinmodern@rm@bx@lc\endcsname = rm-lmbx10 at \the\var@size
+%\expandafter\font\csname latinmodern@rm@rg@sc\endcsname = rm-lmcsc10 at \the\var@size%
+%\expandafter\font\csname latinmodern@tt@rg@lc\endcsname = rm-lmtt10 at \the\var@size
+%\expandafter\font\csname latinmodern@sy@rg@lc\endcsname = lmsy10 at \the\var@size
+%\expandafter\font\csname latinmodern@sy@rg@lc\endcsname = lmsy10 at \the\var@size%
+% smaller italic for \gram
+%\expandafter\font\csname latinmodern@smallerit@rg@lc\endcsname = rm-lmri10 at \dimexpr \the\var@size/11*10
+% tipa
+%\expandafter\font\csname tipa@rm@rg@lc\endcsname = tipa10 at \the\var@size
+% wasy
+%\expandafter\font\csname wasy@sy@rg@lc\endcsname = wasy10 at \the\var@size%
+% MnSymbolD
+%\expandafter\font\csname MnSymbolD@sy@rg@lc\endcsname = MnSymbolD10 at \the\var@size%
+}% end finishsetsize
+
+%% style cmds
+\def\rm{%
+  \def\currentstyle{rm}% roman
+  \def\currentweight{rg}% regular
+  \def\currentcase{lc}% lowercase
+  \makecurrentfont%
+}
+\def\textrm#1{{\rm#1}}
+%
+\def\it{%
+  \def\currentstyle{it}% roman
+  \def\currentweight{rg}% regular
+  \def\currentcase{lc}% lowercase
+  \makecurrentfont%
+}
+\def\textit#1{{\it#1}\/} % + italic correction
+\let\emph = \textit % alias
+\let\em = \textit % alias
+%
+\def\smallerit{% todo hack
+  \def\currentstyle{smallerit}% roman
+  \def\currentweight{rg}% regular
+  \def\currentcase{lc}% lowercase
+  \makecurrentfont%
+}
+\def\textsmallerit#1{{\smallerit#1}\/} % + italic correction
+%
+\def\bf{%
+  \def\currentstyle{rm}% roman
+  \def\currentweight{bf}% regular
+  \def\currentcase{lc}% lowercase
+  \makecurrentfont%
+}
+\def\textbf#1{{\bf#1}}
+%
+\def\bx{%
+  \def\currentstyle{rm}% roman
+  \def\currentweight{bx}% regular
+  \def\currentcase{lc}% lowercase
+  \makecurrentfont%
+}
+\def\textbx#1{{\bx#1}}
+%
+\def\sc{%
+  \def\currentstyle{rm}% roman
+  \def\currentweight{rg}% regular
+  \def\currentcase{sc}% lowercase
+  \makecurrentfont%
+}
+\def\textsc#1{{\sc#1}}
+%
+\def\tt{%
+  \def\currentstyle{tt}% roman
+  \def\currentweight{rg}% regular
+  \def\currentcase{lc}% lowercase
+  \makecurrentfont%
+}
+\def\texttt#1{{\tt#1}}
+\let\old = \texttt % alias
+%
+\def\sy{%
+  \def\currentstyle{sy}% symbol
+  \def\currentweight{rg}% regular
+  \def\currentcase{lc}% lowercase
+  \makecurrentfont%
+}
+%\def\textsy#1{{\sy#1}}
+\def\textsy#1{{\typelatinmodern\sy#1}}
+\def\blackbullet{\textsy{\char'017}}
+\def\whitebullet{\textsy{\char'016}}
+\def\langle{\textsy{\char'150}} % left angle brace
+\def\rangle{\textsy{\char'151}} % right angle brace
+\def\stav#1{\langle#1\rangle}
+\def\av/{\langle}
+\def\te/{\langle}
+\def\si{\textsy{\char'030}} % sim
+%
+\def\textipa#1{{\typetipa\rm#1}}
+\let\ipa = \textipa % alias
+\def\kipa#1{\textipa{[#1]}}
+\def\lebracket{\textipa{[\kern-.3em-}} % todo
+\def\rebracket{\textipa{]\kern-.3em-}} % todo
+\def\uppl#1{\lebracket#1\rebracket}
+\def\mbar{\textipa{\char'174}} % vertical bar: \vert, \char'222 is higher and deeper
+\input pstricks % required todo
+\def\w{{\char'373}}% turned w
+\def\prim{{\char'042}}% prim accent
+\def\sec{{\char'177}}% sec accent
+\def\dw{{dw}}
+\def\hw{{hw}}
+\def\kw{{qw}}
+\def\sw{{sw}}
+\def\tw{{tw}}
+\def\fipa{{E}}
+\def\s#1{\raise.8ex\hbox{{\pianopiano#1}}} % todo superscript, relative size
+% palatalization
+\def\textctz{{\char'375}}
+\def\pald{{d\textctz}}
+\def\palg{{d\textctz}}
+\def\palk{{kC}}
+\def\palt{{tC}}
+\def\paln{{\char'361}}
+\def\pall{{L}}
+\def\textcloserevepsilon{{\char'306}}
+% accents
+%latex>tex t3enc.def
+%% todo [lower|upper]accent macro to fit "all" accents
+%\input pstricks % required
+\newdimen\baseboxwidth
+\newdimen\baseboxheight
+\newdimen\baseboxdepth
+\newdimen\accentboxwidth
+\def\uppertolower#1#2{{%
+  \setbox0 = \hbox{#1}%
+  \baseboxwidth = \wd0%
+  \baseboxheight = \ht0%
+  \baseboxdepth = \dp0%
+  \advance\baseboxheight by .6ex% to baseline
+  \advance\baseboxheight by \baseboxdepth% add depth if any
+  \advance\baseboxheight by .2ex% add space
+  \box0% print #1
+  \setbox1 = \hbox{#2}%
+  \accentboxwidth = \wd1
+  %\kern-.5\accentboxwidth% half of box1
+  %\kern-.5\baseboxwidth% half of box0
+  %\lower\baseboxheight% !causing baselineskip problem
+  \rput[Bl](\dimexpr-.5\accentboxwidth-.5\baseboxwidth,-\baseboxheight){% todo ?is it ok to depend upon pstricks?
+  %% see t3enc.def for 'clues' on how to box accents
+  %\vtop{%
+    %\nointerlineskip
+  %\hbox{\hss\vtop{\offinterlineskip\vss\box1}}% print non syllabic char
+  \box1
+  %\vss
+  %}%endvtop
+  }%endrput
+  %\kern.5\accentboxwidth% half of box1
+  %\kern.5\baseboxwidth% half of box0
+  %\kern-\accentboxwidth% box1
+}}%enduppertolower
+\def\nonsyllabic#1{\uppertolower{#1}{\char'020}} % subarc accent
+\let\ns = \nonsyllabic
+%
+\def\upperaxent#1#2{%
+  \setbox0 = \hbox{#1}%
+  \baseboxwidth = \wd0%
+  \baseboxheight = \ht0%
+  \baseboxdepth = \dp0%
+  \box0% print #1
+  \setbox1 = \hbox{#2}%
+  \accentboxwidth = \wd1
+  \kern-.5\accentboxwidth % half of box1
+  \kern-.5\baseboxwidth % half of box0
+  \box1% print non syllabic char
+  \kern.5\accentboxwidth % half of box1
+  \kern.5\baseboxwidth % half of box0
+  \kern-\accentboxwidth % box1
+}%
+\def\graveaccent#1{\upperaxent{#1}{\char'000}}
+\let\g = \graveaccent
+\def\acuteaccent#1{\upperaxent{#1}{\char'001}}
+\let\a = \acuteaccent
+\def\nailaccent#1{\uppertolower{#1}{\raise1ex\hbox{\char'034}}}% todo raise?
+\let\cl = \nailaccent
+\def\zzzubar#1{\uppertolower{#1}{\char'011}}% todo rename + raise at bit
+% endaccents
+
+%% symbols
+% wasy
+\def\textwasy#1{{\typewasy\sy#1}}
+\def\female{\textwasy{\char'031}}
+\def\male{\textwasy{\char'032}}
+\def\nulla{\textwasy{\char'037}}
+
+%% sizes relative
+\let\varatsize = \var@size
+\def\setrelsize#1{%
+  \def\pianopianopiano{\setsize = \dimexpr #1/12*10/12*10/12*10 \makecurrentfont}
+  \def\pianopiano{\setsize = \dimexpr #1/12*10/12*10 \makecurrentfont}
+  \def\piano{\setsize = \dimexpr #1/12*10 \makecurrentfont}
+  \def\mezzopiano{\setsize = \dimexpr #1/11*10 \makecurrentfont} % todo check
+  \def\normale{\setsize = #1 \makecurrentfont}
+  \def\mezzoforte{\setsize = \dimexpr #1*11/10 \makecurrentfont} % todo check
+  \def\forte{\setsize = \dimexpr #1*12/10 \makecurrentfont}
+  \def\forteforte{\setsize = \dimexpr #1*12/10*12/10 \makecurrentfont}
+  \def\forteforteforte{\setsize = \dimexpr #1*12/10*12/10*12/10 \makecurrentfont}
+  \def\forteforteforteforte{\setsize = \dimexpr #1*12/10*12/10*12/10*12/10 \makecurrentfont}
+  % relativi
+  %\def\halfpiupiano{\setsize = \dimexpr \the\var@size/11*10 \makecurrentfont}
+  \def\halfpiupiano{\advance\var@size by -.05\varatsize \setsize = \the\var@size \makecurrentfont}
+  \def\piupiano{\setsize = \dimexpr \the\var@size/11*10 \makecurrentfont}
+  \def\Piupiano{\setsize = \dimexpr \the\var@size/12*10 \makecurrentfont}
+  \def\halfpiuforte{\advance\var@size by .05\varatsize \setsize = \the\var@size \makecurrentfont}
+  \def\piuforte{\setsize = \dimexpr \the\var@size*11/10 \makecurrentfont}
+  \def\Piuforte{\setsize = \dimexpr \the\var@size*12/10 \makecurrentfont}
+  \def\crept##1{\advance\var@size by ##1\var@size \setsize =
+  \the\var@size \makecurrentfont}
+}
+\def\creby#1 {\crept{#1}\fontspacing\checksize} % see /korsord/font-ligatures/ss/fre.utkas
+
+%% compatibility with older versions
+\def\setnormalsize = #1 {\setrelsize{#1}}
+
+%% defaults
+\setrelsize{9pt} % 9pt
+\typelatinmodern\normale\rm % latin modern, 9pt, roman
+%\fontspacing % baselineskip et al
+%\baselineskip = 1.2\var@size\relax
+\baselineskip = 1.0885\var@size\relax
+\lineskip = .1\var@size\relax
+\lineskiplimit = 0pt
+\spaceskip = 0.333333em plus 0.122222em minus 0.0999999em
+\xspaceskip = 0.5em % todo
+
+\newskip\twobigskipamount % newskip
+\twobigskipamount = 2.4\var@size plus .8\var@size minus .8\var@size % 2 * bigskipamount 
+\bigskipamount = 1.2\var@size plus .4\var@size minus .4\var@size % baselineskip ..
+\medskipamount = .6\var@size plus .2\var@size minus .2\var@size % .5 * baselineskip ..
+\smallskipamount = .3\var@size plus .1\var@size minus .1\var@size % .25 * baselineskip ..
+\def\twobigskip{\vskip\twobigskipamount}
+
+\frenchspacing % same spacing after punctuation marks as other chars
+\parskip = 0pt
+\parindent = 2\var@size\relax
+
+\catcode`@ = 12
+
+\endinput

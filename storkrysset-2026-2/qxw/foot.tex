@@ -1,0 +1,78 @@
+% {{{1 todo whitelist and xid for karin and proofreading, bild (lätta krysset, hj)
+% todo whitelist corr, corr, corr
+%\whitelist{% sort u /{/ = sorts after {
+%\xid{\bgroup\typewriter LÄTTA KRYSSET yyyy \#nn\break \jobname\egroup\break\vskip 1\baselineskip} % todo
+%\white{todo}
+%\white{todo}
+%\white{todo}
+%\white{todo}
+%\white{todo}
+%\white{todo}
+%\fox{todo}
+%\fox{todo}
+%\fox{todo}
+%\fox{todo}
+%\fox{todo}
+%\fox{todo}
+%}% end of whitelist
+% {{{1 grid ends here, \endforceuppercase
+\endforceuppercase
+% {{{1 todo arrows (lätta krysset, hj)
+%\cluetall(0,4){\psarrow{(.5,2)(.5,.5)(1,.5)}}{} % south southeast framed
+%\arrowns(0,5) % south framed
+%\rput(todo,4){\eright} % east
+%\arrowwe(todo,4) % east framed
+%\rput(todo,6){\sdown} % todo viting
+%\rput(todo,6){\sdown} % todo viting
+%\rput(todo,6){\sdown} % todo viting
+%\rput(10,todo){\eright} % todo viting
+%\rput(10,todo){\eright} % todo viting
+%\rput(10,todo){\eright} % todo viting
+% {{{1 todo special chars
+% quotes,
+% see stora e: elin ''grynet'' ek
+% see stjärnkryss: d'artagnan
+%\rput(todox.1,todoy.7){\let\checksize\relax\creby1.5 ''} % todo left double quote
+%\rput(todox.75,todoy.7){\let\checksize\relax\creby1.5 ''} % todo right double quote
+% {{{1 frames
+%\psframe[dimen=middle,linecolor=black,linewidth=\ruleht](0,0)(placeholder.psframe.x,placeholder.psframe.y) % frame
+% Lätta krysset. Ram 1 bp. CMYK 100 procent svart. Se nya leveranskrav hj ref. mail från 2021-11-17
+% REAL OUTER BOUNDRY 533x415
+\rput(-1bp,-1bp){% offset by borderwd
+  \rput(.0\ruleht,0){% offset by half ruleht, frame of square had middle dimen
+   %\psframe[dimen=outer,linecolor=yellow,linewidth=1bp](0,0)(533 %bp,415 bp) % tuning
+   \psframe[dimen=outer,linecolor=black,linewidth=1bp](0,0)(533 bp,415 bp) % final
+% VIRTUAL INNER BOUNDRY 533X415
+   %\psframe[dimen=inner,linecolor=black,linewidth=1bp](0,0)(533 bp,415 bp) % virtual inner boundry 533x415
+  }% end offset
+}% end offset
+% ORIGO
+%\rput(-0bp,0){%offset
+  %\rput(533bp,415bp){\psline[linewidth=0.1pt](0,0)(1,0)\psline[linewidth=0.1pt](0,0)(0,1)}
+  %\rput(533bp,0bp){\psline[linewidth=0.1pt](0,0)(1,0)\psline[linewidth=0.1pt](0,0)(0,-1)}
+  %\rput(0,415bp){\psline[linewidth=0.1pt](0,0)(-1,0)\psline[linewidth=0.1pt](0,0)(0,1)}
+  %\rput(0,0bp){\psline[linewidth=0.1pt](0,0)(-1,0)\psline[linewidth=0.1pt](0,0)(0,-1)}
+%}
+%\psline[dimen=inner,linewidth=.4pt](0,10mm)(0,20mm) % Lätta krysset. Ram 1 bp. CMYK 100 procent svart. Se nya leveranskrav hj ref. mail från 2021-11-17
+% {{{1 images
+%\clueflex(12,9)(6,12){}{} % frame image
+%\rput[bl](12,9){% put image(s)
+%\rput(15,15.5){\epsfxsize4\psunit \epsffile{images/tmp.eps}} % image
+%\clueflexnoframe(4,0)(10,6){}{\let\checksize\relax\creby5 ee} % todo if stora bokstäver hj
+% todo center and scale image before submission
+%\clueflexnoframe(x,y)(width,height){arrows}{\typwriter\baselineskip12pt text} % todo image src
+%\psframe[dimen=middle,linewidth=\ruleht](x,y)(x,y) % todo frame image
+% {{{1 notes
+% {{{1 id and jobname
+% LÄTTA KRYSSET \#nn
+% SVENSKA ÖDEN \& ÄVENTYR \#nn
+%\rput[bl](0,placeholder.id.1){\typewriter todo.input.project.name.here, \the\year/\the\month/\the\day/\the\time}
+%\rput[bl](0,14.1){\hbox to 18cm{\typewriter todo.input.project.name.here, \the\year/\the\month/\the\day/\the\time\hfil\jobname}}
+% todo check output of \the\time for double page output
+% {{{1 todo larger textframes
+%\typewriter%\fontspacing
+%\baselineskip 12pt
+% {{{1 end of crossword
+\endxword
+% {{{1 bye
+\bye

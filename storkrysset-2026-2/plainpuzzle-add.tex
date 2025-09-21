@@ -1,0 +1,191 @@
+% Created: 2016/05/31 @ 23:54:06
+% Last Modified: 2019/08/02 @ 17:41:43
+%
+% macros for shifting arrows
+% aim: 1/8 from the edge of the square
+%
+\def\ArrowES{\rput(0,.075){\edown}}
+\def\ArrowWS{\rput(0,.075){\wdown}}
+\def\ArrowSE{\rput(-.075,0){\sright}}
+\def\ArrowNE{\rput(-.075,0){\nright}}
+\let\ArrowSEE\seright
+\let\ArrowSES\sedown
+\let\ArrowSWS\swdown
+\let\ArrowNEE\neright
+\let\ArrowSS\sdown
+\let\ArrowEE\eright
+\let\ArrowNN\nup
+\let\ArrowWW\wleft
+
+% INNER ARROWS
+% SouthEast
+\def\ArrowInnerSE(#1,#2){% modified \downright
+  \rput(-0.075,0){% offset
+    \rput[bl](#1,#2){%
+      \psline[linewidth=\ruleht]{->}(.2,.4)(.2,.2)(.4,.2)
+    }
+  }% end offset
+}
+% EastSouth
+\def\ArrowInnerES(#1,#2){% modified \rightdown
+  \rput(0,.075){% offset
+    \rput[bl](#1,#2){%
+      \psline[linewidth=\ruleht]{->}(.6,.8)(.8,.8)(.8,.6)
+    }
+  }% end offset
+}
+%
+% huvudverk sigill macros
+\def\helplines{%
+  \psframe[linecolor=green](.05,.05)(.95,.95)%
+  \psframe[linecolor=magenta](.1,.1)(.9,.9)%
+  \psframe[linecolor=blue](.125,.125)(.875,.875)%
+  \psframe[linecolor=red](.15,.15)(.85,.85)%
+}
+\let\helplines\relax
+\def\sigillSE(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](-0.025,0.025){% shift for SE position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillEE(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](-0.025,0){% shift for EE position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillNE(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](-0.025,-0.025){% shift for NE position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillNW(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](0.025,-0.025){% shift for NW position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillWW(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](0.025,0){% shift for WW position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillSW(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](0.025,0.025){% shift for SW position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillNN(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](0,-0.025){% shift for SW position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillCC(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](0,0){% shift for SW position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+\def\sigillSS(#1,#2)#3{% (x,y){scaling factor}
+  \clueflex(#1,#2)(1,1){}{}% frame
+  \rput[bl](#1,#2){%
+    \psset{dimen=middle,linewidth=.1pt}%
+    \helplines
+    \rput[cc](0.5,0.5){%
+      \rput[cc](0,0.025){% shift for SW position
+	\psscalebox{#3}{% custom scaling factor 0-1
+	  \epsfxsize1\psunit%\epsfysize1\psunit
+	  \epsffile{/home/mikael/korsord/huvudverk/huvudverk_sv.eps}% ghostscript (doit.sh)
+	}%
+      }%
+    }%
+  }%
+}% end def
+% examples:
+%\sigillSE(17,0){.75}
+%\sigillEE(17,1){.75}
+%\sigillNE(17,2){.75}
+%\sigillNN(16,2){.75}
+%\sigillCC(16,1){.75}
+%\sigillSS(16,0){.75}
+%\sigillNW(15,2){.75}
+%\sigillWW(15,1){.75}
+%\sigillSW(15,0){.75}
+\endinput

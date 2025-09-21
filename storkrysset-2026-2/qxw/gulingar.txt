@@ -1,0 +1,8 @@
+ vim: set ft=text foldmethod=marker: 
+Created: put.date.here
+Last Modified: 2015/10/22 @ 11:37:06
+
+SECTION {{{1 
+SUBSECTION {{{2 
+SUBSUBSECTION {{{3
+* EOF {{{1 

@@ -1,0 +1,153 @@
+ vim: set ft=text foldmethod=marker:
+Created: 2014/11/26 @ 17:53:38
+Last Modified: 2015/10/22 @ 11:45:50
+
+
+See file
+
+  workflow.howto
+
+for an example of howto make a crossword
+
+TODO !FIRST! CLEAN UP AND MODIFY, THIS FOLDER {{{1 
+
+HOWTO {{{1
+
+'SVENSKA ÖDEN OCH ÄVENTYR'
+'LÄTTA KRYSSET'
+'UPPSLAGSKRYSS' todo
+'STORKRYSSET' todo
+
+
+CREATE NEW PROJECT {{{2 
+
+cp -r storkrysset.new.project new.project.dir
+
+
+PRINT GRID {{{2 
+
+storkrysset-skeleton.pdf
+
+work manually or ...
+
+
+NITTING {{{2 
+
+Open crossword skeleton, ie
+$qxw storkrysset-skeleton.qxw
+
+Do the nitting, and
+Save as ...
+
+
+CONVERT TO TEX {{{2 
+
+1. open .qxw file to be converted
+   $ vim infile.qxw
+
+2. run vimscript
+   :so qxw2tex.vim
+
+3. outfile is tmp.tex,
+   close it
+   :q
+
+4. close .qxw file
+   :q
+
+5. copy tmp.tex to project directiory
+   rename it main.tex
+   $make viewtight
+
+
+MAKING CLUES AND TYPOGRAPHY {{{2 
+
+1. go to main.tex directory
+
+2. start screen
+   $screen
+
+3. generate pdf, and start xpdf
+   $runme.sh
+   wait for it
+
+4. create new window
+   in terminal window press: Ctrl-a-c
+
+5. open main.tex
+   $vim main.tex
+   every time you save, ie :w, the pdf gets updated.
+
+
+!Nota bene! Dictionary searching {{{3 
+
+  Some options:
+
+  * transvim plugin, ie in vim:
+
+      ',tr' or ',ta'
+
+    Documentation is in ~.vim/plugins/transvim.vim
+    Path to dictionary (add.txt) is set in .vimrc
+    You might want to customize or rewrite the plugin to suit your needs
+
+  * vimgrep et c
+
+
+  * external grep, see $man grep
+
+
+  * physical
+
+      saol
+      ne
+      etc
+
+Dictionaries of main interest:
+
+~/Dowloads/wordlist/crossword/
+file: add.txt (main file for adding words and clues)
+file: merged.uniq (prepared for qxw)
+
+
+GENERATING VERSION FOR CORRECTION {{{2 
+
+run script named toprint.sh, ie
+$toprint.sh
+
+
+GENERATING FINAL VERSION FOR SUBMISSION TO HJ {{{2 
+
+$make prodall
+
+See makefile for details
+
+old {{{3 
+:!makedraft 
+:!makedraftfacit
+
+See makefile for details.
+
+
+WHEN SENT {{{2 
+
+move project folder to hj/sent/
+
+
+WHEN CORRECTED {{{2 
+
+move project to hj/done/
+
+
+INVOICE {{{2 
+
+see /home/firma/faktura/hj/
+
+
+BACKUP {{{2 
+
+cd /home/mikael
+$backup_mikael.sh
+
+
+EOF {{{1 

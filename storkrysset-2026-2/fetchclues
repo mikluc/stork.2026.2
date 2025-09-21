@@ -1,0 +1,36 @@
+#!/bin/sh
+
+clear
+#rm -f done.tex
+#rm -f tmp.tex
+grep "clue" main.tex > tmp.tex
+grep "white{" main.tex >> tmp.tex
+#vim tmp.tex
+vim -es tmp.tex < toadd.vim
+vim tmp.tex
+exit
+
+#vim done.tex
+
+exit
+
+HOWTO
+
+open
+  vim aabbcc.tex
+keep only storkrysset and skrivkonsten
+  :g!/storkrysset\|skrivkonsten/d
+...
+
+E.O.HOWTO
+
+exit
+
+clear
+egrep -r --include=main.tex "% $1" *
+
+exit
+# todo
+# search for words to the right of ;
+egrep -r --include=main.tex "% $1|%.*;\ $1" *
+xfind .*\;\ tå

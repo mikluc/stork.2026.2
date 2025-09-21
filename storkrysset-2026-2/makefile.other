@@ -1,0 +1,109 @@
+# Created: 2018/02/26 @ 11:16:52
+# Last Modified: 2018/02/26 @ 11:53:04
+# Author: Mikael Lucazin
+
+ts := $(shell date +%y%m%d@%H%M%S)#timestamp
+project = latta-krysset-2018-25-26# TODO set projectname here!
+texsrc = main.tex
+texinputfile = $(project)-$(ts).tex
+projectdir = $(project)-$(ts)
+clues = $(project)-$(ts)-clues.tex
+proof = $(project)-$(ts)-proof
+plainw = $(project)-$(ts)-w
+facitw = $(project)-$(ts)-facit-w
+plainh = $(project)-$(ts)-h
+facith = $(project)-$(ts)-facit-h
+
+all: workingcopy workingdir clues proof facitw plainw facith plainh todir clean
+
+prodall: workingcopy workingdir clues proof facitw plainw facith plainh todir clean # same as all
+
+workingcopy:
+	cp $(texsrc) $(texinputfile) # rename main file
+
+workingdir:
+	mkdir $(projectdir)
+
+
+clues:
+	./getclues $(texinputfile) $(clues) # spit out the clues
+
+proof:
+	perl -p -i -e 's/^\\graymodefalse/%\\graymodefalse/g' $(texinputfile) # graymode on
+	perl -p -i -e 's/^%\\solutionfalse/\\solutionfalse/g' $(texinputfile) # facit off
+	perl -p -i -e 's/^%\\foxtrue/\\foxtrue/g' $(texinputfile) # fox on
+	perl -p -i -e 's/^%\\whitelisttrue/\\whitelisttrue/g' $(texinputfile) # whitelist on
+	luatex --output-format=dvi --jobname=$(proof) $(texinputfile) # dvi
+	dvips -t unknown -Ppdf $(proof).dvi # ps
+	ps2pdf -dPDFSETTINGS=/prepress $(proof).ps # pdf
+	pdftops -eps $(proof).pdf tmp.eps # eps
+	epstool --copy --bbox tmp.eps $(proof).eps # trim
+	epstopdf $(proof).eps # pdf
+	#xpdf $(proof).pdf # view
+	rm -f $(proof).dvi $(proof).ps $(proof).eps $(proof).log tmp.eps # clean
+
+facitw:
+	perl -p -i -e 's/^%\\graymodefalse/\\graymodefalse/g' $(texinputfile) # graymode off
+	perl -p -i -e 's/^\\solutionfalse/%\\solutionfalse/g' $(texinputfile) # facit on
+	perl -p -i -e 's/^\\foxtrue/%\\foxtrue/g' $(texinputfile) # fox off
+	perl -p -i -e 's/^%\\whitelisttrue/\\whitelisttrue/g' $(texinputfile) # whitelist on
+	luatex --output-format=dvi --jobname=$(facitw) $(texinputfile) # dvi
+	dvips -t unknown -Ppdf $(facitw).dvi # ps
+	ps2pdf -dPDFSETTINGS=/prepress $(facitw).ps # pdf
+	pdftops -eps $(facitw).pdf tmp.eps # eps
+	epstool --copy --bbox tmp.eps $(facitw).eps # trim
+	epstopdf $(facitw).eps # pdf
+	#xpdf $(facitw).pdf # view
+	rm -f $(facitw).dvi $(facitw).ps $(facitw).eps $(facitw).log tmp.eps # clean
+
+plainw:
+	perl -p -i -e 's/^%\\graymodefalse/\\graymodefalse/g' $(texinputfile) # graymode off
+	perl -p -i -e 's/^%\\solutionfalse/\\solutionfalse/g' $(texinputfile) # facit off
+	perl -p -i -e 's/^\\foxtrue/%\\foxtrue/g' $(texinputfile) # fox off
+	perl -p -i -e 's/^%\\whitelisttrue/\\whitelisttrue/g' $(texinputfile) # whitelist on
+	luatex --output-format=dvi --jobname=$(plainw) $(texinputfile) # dvi
+	dvips -t unknown -Ppdf $(plainw).dvi # ps
+	ps2pdf -dPDFSETTINGS=/prepress $(plainw).ps # pdf
+	pdftops -eps $(plainw).pdf tmp.eps # eps
+	epstool --copy --bbox tmp.eps $(plainw).eps # trim
+	epstopdf $(plainw).eps # pdf
+	#xpdf $(plainw).pdf # view
+	rm -f $(plainw).dvi $(plainw).ps $(plainw).eps $(plainw).log tmp.eps # clean
+
+facith:
+	perl -p -i -e 's/^%\\graymodefalse/\\graymodefalse/g' $(texinputfile) # graymode off
+	perl -p -i -e 's/^\\solutionfalse/%\\solutionfalse/g' $(texinputfile) # facit on
+	perl -p -i -e 's/^\\foxtrue/%\\foxtrue/g' $(texinputfile) # fox off
+	perl -p -i -e 's/^\\whitelisttrue/%\\whitelisttrue/g' $(texinputfile) # whitelist off
+	luatex --output-format=dvi --jobname=$(facith) $(texinputfile) # dvi
+	dvips -t unknown -Ppdf $(facith).dvi # ps
+	ps2pdf -dPDFSETTINGS=/prepress $(facith).ps # pdf
+	pdftops -eps $(facith).pdf tmp.eps # eps
+	epstool --copy --bbox tmp.eps $(facith).eps # trim
+	epstopdf $(facith).eps # pdf
+	#xpdf $(facith).pdf # view
+	rm -f $(facith).dvi $(facith).ps $(facith).eps $(facith).log tmp.eps # clean
+
+plainh:
+	perl -p -i -e 's/^%\\graymodefalse/\\graymodefalse/g' $(texinputfile) # graymode off
+	perl -p -i -e 's/^%\\solutionfalse/\\solutionfalse/g' $(texinputfile) # facit off
+	perl -p -i -e 's/^\\foxtrue/%\\foxtrue/g' $(texinputfile) # fox off
+	perl -p -i -e 's/^\\whitelisttrue/%\\whitelisttrue/g' $(texinputfile) # whitelist off
+	luatex --output-format=dvi --jobname=$(plainh) $(texinputfile) # dvi
+	dvips -t unknown -Ppdf $(plainh).dvi # ps
+	ps2pdf -dPDFSETTINGS=/prepress $(plainh).ps # pdf
+	pdftops -eps $(plainh).pdf tmp.eps # eps
+	epstool --copy --bbox tmp.eps $(plainh).eps # trim
+	epstopdf $(plainh).eps # pdf
+	#xpdf $(plainh).pdf # view
+	rm -f $(plainh).dvi $(plainh).ps $(plainh).eps $(plainh).log tmp.eps # clean
+
+todir:
+	cp $(project)-$(ts)-* $(projectdir)
+	cp $(texinputfile) $(projectdir)
+
+.PHONY: clean
+
+clean:
+	rm -f $(project)-$(ts)-*
+	rm -f $(texinputfile)

@@ -1,0 +1,127 @@
+ vim: set ft=text foldmethod=marker:
+Created: 2015/07/23 @ 15:54:17
+Last Modified: 2022/09/15 @ 09:49:43
+
+
+HOW TO MAKE CROSSWORDS
+
+GIT {{{1 
+
+* CHANGE COMMIT MESSAGES
+
+  Two possibilities:
+
+  a) git commit --amend
+
+  b) git rebase -i HEAD~N
+
+     N is the number of commits to perform rebase on.
+     If you want to change the fourth and the fifth latest commit,
+     you would type:
+
+     $git rebase -i HEAD~5
+
+     edit the file
+     replace pick with reword
+     save and close
+
+     change the message, save, exit
+
+* MERGE BRANCHES
+
+  git checkout master % switch to the receiving branch (e.g. master)
+  git merge branch-that-will-be-merged % merge another branch here
+  git branch -d branch-that-will-be-merged % delete the other branch if you wish
+
+* I DELETED A FILE BUT DIDN'T COMMIT
+
+  $git checkout HEAD file
+
+  works regardless of whether the deletion was staged or not
+
+REQUIREMENTS {{{1 
+i3 : window manager
+vim : text editor
+qxw : crossword knitting
+tex : typesetter
+latexmk : auto update
+epstools : manipulating eps files
+ghostscript : pdf and postscript interpreter
+zathura : pdf viewer
+imagemagick : image manipulation
+----- ADDITIONAL
+diffpdf : compare pdf files
+evolution : mail
+mutt : mail
+
+
+GETTING THINGS DONE {{{1 
+POMODORO METHOD (20 + 20 + 20 minutes)
+TASK MANAGEMENT AND CALENDAR
+
+mod + 0 : goto workspace 10
+mod + return : open terminal
+screen : start screen
+cd pegas : in pegas directory
+./pegas.sh : run pegas.sh
+q : close pegas image
+ctrl + a + c : new screen
+cd wiki : in wiki directory
+vim agenda : open agenda
+,cal : open calendar
+space + l : goto agenda window
+:Oggi : view todays tasks
+
+
+CROSSWORDS {{{1
+
+cd ~/korsord/hj/ : go there
+cp -r crux.new.project new.project : create new project directory
+cd new.project : go into it
+cd qxw : goto qxw directory
+vim some.skeleton.qxw : open skeleton in vim
+so white2...vim : run vimscript, qxw autostarts
+  optional (use the raw wordlist)
+    cd ~/wordlist/crossword
+    vim add.txt
+  gulingar color #ababab
+  save as done.qxw
+  exit
+vim done.qxw : open
+so qxw2tex.vim : generate tmp.tex
+:qa : close
+cp tmp.tex .../main.tex : copy
+cd .. : go up
+screen : start screen
+./runme.sh : id est latexmk
+ctrl + a + c : new screen
+vim main.tex : tex file
+
+
+PRODUCTION - PROOF, KARIN, HJ {{{1 
+
+$make prodall
+
+DIFF ET CETERA {{{1 
+
+TOOLS, EXAMPLES {{{2 
+
+diff
+  $diff main.tex main-other.tex
+
+vimdiff
+  $vimdiff main.tex main-other.tex
+
+compare (imagemagick)
+  $compare main.pdf main-other.pdf x:
+
+diffpdf
+  $diffpdf main.pdf main-other.pdf x:
+
+SEE ALSO: {{{2 
+
+flicker_cmt
+pdfdiff.sh
+man diffpdf
+
+eof {{{1 

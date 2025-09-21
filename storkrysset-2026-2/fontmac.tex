@@ -1,0 +1,70 @@
+%\font\rm = frer8r \font\sl = frero8r
+\input fre.utkast % fonts
+%\setrelsize{6pt}
+\setrelsize{.2\psunit}
+\typelatinmodern\normale\it
+% set size
+% {{{3 disable ligatures: force uppercase
+\def\forceuppercase#1\endforceuppercase{\uppercase{#1}}
+\def\endforceuppercase{\endforceuppercase}
+% TODO screen and variant
+% Redefine fontspacing, see fre.tex
+% TODO merge with fre.tex
+\newdimen\fontht
+\newdimen\fontdp
+\newdimen\fonthtdp
+\def\fontspacing{%
+  \setbox0 = \hbox{åäö,} % diacritics and comma
+  \fontht = \ht0 % height
+  \fontdp = \dp0 % depth
+  \fonthtdp = \fontht
+  \advance\fonthtdp by \fontdp
+  \baselineskip = \fonthtdp
+  %TODO \lineskip etc
+  \lineskip = .1\varatsize\relax
+  \lineskiplimit = 0pt
+  \spaceskip = 0.333333em plus 0.122222em minus 0.0999999em
+  %\spaceskip = 0.2em\relax % todo ?
+  \xspaceskip = 0.5em % todo
+}
+\def\Crefont{\Piuforte\fontspacing}
+\def\iiCrefont{\Piuforte\Piuforte\fontspacing}
+\def\iiiCrefont{\Piuforte\Piuforte\Piuforte\fontspacing}
+\def\iiiiCrefont{\Piuforte\Piuforte\Piuforte\Piuforte\fontspacing}
+\def\vCrefont{\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\fontspacing}
+\def\viCrefont{\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\fontspacing}
+\def\viiCrefont{\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\fontspacing}
+\def\viiiCrefont{\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\Piuforte\fontspacing}
+\def\crefont{\piuforte\fontspacing}
+\def\Dimfont{\Piupiano\fontspacing}
+\def\iiDimfont{\Piupiano\Piupiano\fontspacing}
+\def\iiiDimfont{\Piupiano\Piupiano\Piupiano\fontspacing}
+\def\dimfont{\piupiano\fontspacing}
+\def\halfdimfont{\halfpiupiano\fontspacing}
+\def\halfcrefont{\halfpiuforte\fontspacing}
+\input plipsum
+\def\sample{åäö\nopar\lipsum 1 åäö\par}
+\def\dimsample{\dimfont\sample}
+\def\Dimsample{\Dimfont\sample}
+\let\dimsample\Dimsample
+\def\testrules{
+  \vskip0pt\relax
+  \hrule height \baselineskip\relax
+  \hrule height \baselineskip\relax
+  \vskip\baselineskip\relax
+  \hrule height \baselineskip\relax
+}
+\def\testbaselineskip{%
+  \sample
+  \testrules
+  \dimsample
+  \dimsample
+  \testrules
+  \dimsample
+  \dimsample
+  \dimsample
+  \dimsample
+  \dimsample
+}
+\fontspacing % set redefined fontspacing, see above
+\it % set slanted shape
